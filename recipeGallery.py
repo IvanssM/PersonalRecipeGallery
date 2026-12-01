@@ -42,3 +42,15 @@ try:
     print(json.dumps(recipe_data, indent=4))
 except requests.RequestException as e:
     print(f"Error fetching recipe details: {e}")
+from flask import Flask
+    
+app = Flask(__name__)
+
+# route decorator binds a function to a URL
+@app.route('/')
+def home():
+    return 'Personal Recipe Gallery'
+
+@app.route('/gallery')
+def gallery():
+    return 'My Gallery'
