@@ -39,18 +39,41 @@ try:
     recipe_data = response.json()
     
     # Process the recipe data as needed
-    print(json.dumps(recipe_data, indent=4))
+    # print(json.dumps(recipe_data, indent=4))
 except requests.RequestException as e:
     print(f"Error fetching recipe details: {e}")
-from flask import Flask
+from flask import Flask, render_template, request
     
 app = Flask(__name__)
+
+for recipe in list_of_recipes:
+    print(recipe)
 
 # route decorator binds a function to a URL
 @app.route('/')
 def home():
     return 'Personal Recipe Gallery'
 
-@app.route('/gallery')
-def gallery():
-    return 'My Gallery'
+@app.route('/ingredientGallery')
+def ingredient_gallery_empty():
+    return render_template(
+        "gallery.html",
+        recipes=[],
+        ingredient=None
+    )
+
+@app.route('/ingredientGallery/<ingredient>')
+def ingredient_gallery(ingredient):
+    ingredient = ingredient.replace("-", " ")
+
+    url = "https://themealdb.com/api/json/v1/1/filter.php"
+    response = requests.get(url, params={"i": ingredient})
+
+    data = response.json()
+    recipes = data.get("meals", [])
+
+    return render_template(
+        "gallery.html", 
+        recipes=recipes,
+        ingredient=ingredient
+    )
