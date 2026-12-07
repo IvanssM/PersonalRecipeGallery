@@ -77,3 +77,29 @@ def ingredient_gallery(ingredient):
         recipes=recipes,
         ingredient=ingredient
     )
+
+@app.route('/recipe/<recipe_id>')
+def recipe_details(recipe_id):
+    """Display the full details for one recipe from TheMealDB."""
+    url = "https://themealdb.com/api/json/v1/1/lookup.php"
+
+    try:
+        response = requests.get(url, params={"i": recipe_id}, timeout=10)
+        response.raise_for_status()
+        data = response.json()
+    except requests.RequestException:
+        return render_template(
+            "recipe.html",
+            recipe=None,
+            error="We could not load this recipe right now. Please try again."
+        ), 502
+
+    meals = data.get("meals") or []
+    if not meals:
+        return render_template(
+            "recipe.html",
+            recipe=None,
+            error="That recipe could not be found."
+        ), 404
+
+    return render_template("recipe.html", recipe=meals[0], error=None)
