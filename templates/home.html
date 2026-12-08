@@ -1,0 +1,68 @@
+<html>
+<head>
+    <title>Recipe Finder</title>
+</head>
+
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        form {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #e66f43;
+            color: rgb(255, 255, 255);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+
+
+    </style>
+
+
+<body>
+    <form method="POST">
+        <label for="main_ingredient">Enter main ingredient:</label>
+        <input type="text" id="main_ingredient" name="main_ingredient" required>
+        <button type="submit">Submit</button>
+    </form>
+
+    {% if main_ingredient %}
+        <p>You entered: <strong>{{ main_ingredient }}</strong></p>
+    {% endif %}
+</body>
+</html>
+
+<style>
+
+
+</style>
