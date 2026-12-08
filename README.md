@@ -4,4 +4,4 @@ Course: CST205-01
 Due Date: 12/16/26
 Dependencies and Installations:
 Run Instructions:
-GitHub link:
+GitHub link: https://github.com/IvanssM/PersonalRecipeGallery
