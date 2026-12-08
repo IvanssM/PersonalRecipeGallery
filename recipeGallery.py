@@ -42,7 +42,7 @@ try:
     # print(json.dumps(recipe_data, indent=4))
 except requests.RequestException as e:
     print(f"Error fetching recipe details: {e}")
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, redirect, url_for
     
 app = Flask(__name__)
 
@@ -50,9 +50,14 @@ for recipe in list_of_recipes:
     print(recipe)
 
 # route decorator binds a function to a URL
-@app.route('/')
+@app.route('/', methods=['GET', 'POST'])
 def home():
-    return 'Personal Recipe Gallery'
+    main_ingredient = ""
+    if request.method == 'POST':
+        main_ingredient = request.form.get('main_ingredient')
+        return redirect(url_for('ingredient_gallery', ingredient=main_ingredient))
+        
+    return render_template("home.html", main_ingredient=main_ingredient)
 
 @app.route('/ingredientGallery')
 def ingredient_gallery_empty():
