@@ -1,9 +1,19 @@
 import requests
 import json
+from flask import Flask, render_template, request, redirect, url_for
+
+"""
+Course: CST205-01_2264: Multimedia Design & Progmng 
+Created by: Ethan, Von, Ivan, Mohammed
+12/11/2026
+
+"""
 
 url = "https://themealdb.com/api/json/v1/1/filter.php?i=chicken_breast"
 list_of_recipes = []
 
+#API request to get the list of recipes with chicken breast as the main ingredient
+#Created by Ethan
 params = {
     "strMeal": "",
     "strMealThumb": "",
@@ -42,13 +52,15 @@ try:
     # print(json.dumps(recipe_data, indent=4))
 except requests.RequestException as e:
     print(f"Error fetching recipe details: {e}")
-from flask import Flask, render_template, request, redirect, url_for
+
     
 app = Flask(__name__)
 
 for recipe in list_of_recipes:
     print(recipe)
 
+#Home page route that displays the search form and handles the form submission
+#Made by Ethan
 # route decorator binds a function to a URL
 @app.route('/', methods=['GET', 'POST'])
 def home():
@@ -59,13 +71,8 @@ def home():
         
     return render_template("home.html", main_ingredient=main_ingredient)
 
-@app.route('/ingredientGallery')
-def ingredient_gallery_empty():
-    return render_template(
-        "gallery.html",
-        recipes=[],
-        ingredient=None
-    )
+#Route for displaying the recipe gallery based on the main ingredient
+#Made by Von
 
 @app.route('/ingredientGallery/<ingredient>')
 def ingredient_gallery(ingredient):
@@ -83,6 +90,8 @@ def ingredient_gallery(ingredient):
         ingredient=ingredient
     )
 
+#Route for displaying the details of a specific recipe based on its ID
+#Made by Ivan
 @app.route('/recipe/<recipe_id>')
 def recipe_details(recipe_id):
     """Display the full details for one recipe from TheMealDB."""
