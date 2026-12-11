@@ -4,7 +4,7 @@ from flask import Flask, render_template, request, redirect, url_for
 
 """
 Course: CST205-01_2264: Multimedia Design & Progmng 
-Created by: Ethan, Von, Ivan, Mohammed
+Created by: Von Andre Llacuna, Ethan Huang, Mohammed Nasr, Ivan Martinez
 12/11/2026
 
 """
@@ -13,7 +13,7 @@ url = "https://themealdb.com/api/json/v1/1/filter.php?i=chicken_breast"
 list_of_recipes = []
 
 #API request to get the list of recipes with chicken breast as the main ingredient
-#Created by Ethan
+#Created by Ethan Huang
 params = {
     "strMeal": "",
     "strMealThumb": "",
@@ -56,11 +56,10 @@ except requests.RequestException as e:
     
 app = Flask(__name__)
 
-for recipe in list_of_recipes:
-    print(recipe)
+
 
 #Home page route that displays the search form and handles the form submission
-#Made by Ethan
+#Made by Ethan Huang
 # route decorator binds a function to a URL
 @app.route('/', methods=['GET', 'POST'])
 def home():
@@ -72,7 +71,7 @@ def home():
     return render_template("home.html", main_ingredient=main_ingredient)
 
 #Route for displaying the recipe gallery based on the main ingredient
-#Made by Von
+#Made by Von Andre Llacuna
 
 @app.route('/ingredientGallery/<ingredient>')
 def ingredient_gallery(ingredient):
@@ -91,7 +90,7 @@ def ingredient_gallery(ingredient):
     )
 
 #Route for displaying the details of a specific recipe based on its ID
-#Made by Ivan
+#Made by Ivan Martinez
 @app.route('/recipe/<recipe_id>')
 def recipe_details(recipe_id):
     """Display the full details for one recipe from TheMealDB."""
