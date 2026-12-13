@@ -1,69 +1,75 @@
 <!-- Made by Ethan Huang-->
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title>Recipe Finder</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Finder | Personal Recipe Gallery</title>
+
+    <!-- Shared stylesheet for the home, gallery, and recipe pages. -->
+    <!-- Made by Mohammed Nasr -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/styles.css') }}"
+    >
 </head>
 
-<style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f4f4;
-        }
+<body class="home-page">
+    <main>
+        <!-- Home page introduction. -->
+        <!-- Made by Mohammed Nasr -->
+        <header class="home-intro">
+            <p class="kicker">Personal Recipe Gallery</p>
+            <h1>What’s cooking?</h1>
+            <p>Find a recipe using an ingredient you have, or search for a dish by name.</p>
+        </header>
 
-        form {
-            max-width: 400px;
-            margin: 50px auto;
-            padding: 20px;
-            background-color: #fff;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
+        <!-- Show the validation message from the Flask home route. -->
+        <!-- Made by Mohammed Nasr -->
+        {% if error %}
+            <p class="notice" role="alert">{{ error }}</p>
+        {% endif %}
 
-        label {
-            display: block;
-            margin-bottom: 10px;
-            font-weight: bold;
-        }
+        <!-- Original ingredient search form. -->
+        <!-- Made by Ethan Huang -->
+        <form method="POST">
+            <!-- Search mode selector and updated label for the shared search field. -->
+            <!-- Made by Mohammed Nasr -->
+            <label for="search_type">Search by</label>
+            <select id="search_type" name="search_type">
+                <option value="ingredient">Ingredient</option>
+                <option value="name">Recipe name</option>
+            </select>
 
-        input[type="text"] {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 20px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-        }
+            <label for="main_ingredient">What are you looking for?</label>
+            <input
+                type="text"
+                id="main_ingredient"
+                name="main_ingredient"
+                placeholder="For example, spaghetti or carbonara"
+                required
+            >
 
-        button {
-            width: 100%;
-            padding: 10px;
-            background-color: #e66f43;
-            color: rgb(255, 255, 255);
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-        }
+            <button type="submit">Find recipes</button>
+        </form>
 
+        {% if main_ingredient %}
+            <p>You entered: <strong>{{ main_ingredient }}</strong></p>
+        {% endif %}
 
+        <!-- Build a category link for each item in the Flask CATEGORIES list. -->
+        <!-- Made by Mohammed Nasr -->
+        <nav class="category-nav" aria-labelledby="category-heading">
+            <h2 id="category-heading">Browse by category</h2>
 
-    </style>
-
-
-<body>
-    <form method="POST">
-        <label for="main_ingredient">Enter main ingredient:</label>
-        <input type="text" id="main_ingredient" name="main_ingredient" required>
-        <button type="submit">Submit</button>
-    </form>
-
-    {% if main_ingredient %}
-        <p>You entered: <strong>{{ main_ingredient }}</strong></p>
-    {% endif %}
+            <div class="category-links">
+                {% for category in categories %}
+                    <a href="{{ url_for('category_gallery', category=category) }}">
+                        {{ category }}
+                    </a>
+                {% endfor %}
+            </div>
+        </nav>
+    </main>
 </body>
 </html>
-
-<style>
-
-
-</style>

@@ -1,0 +1,428 @@
+/*
+Personal Recipe Gallery
+Course: CST 205-01_2264
+
+Original home form styles: Ethan Huang
+Original gallery and recipe card styles: Von Andre Llacuna
+Original recipe detail, ingredient, and tag styles: Ivan Martinez
+Shared stylesheet, cookbook theme, category links, search feedback,
+and photo fallback styles: Mohammed Nasr
+*/
+
+/* Shared colors, typography, and page layout */
+/* Made by Mohammed Nasr */
+
+:root {
+    --cream: #faf6ed;
+    --paper: #fffdf8;
+    --green: #293f32;
+    --muted-green: #526459;
+    --terracotta: #a4462d;
+    --dark-terracotta: #813722;
+    --gold: #edce91;
+    --line: #ded8ca;
+    --shadow: 0 8px 24px rgb(41 63 50 / 8%);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: clamp(20px, 5vw, 64px);
+    background-color: var(--cream);
+    color: var(--green);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+h1,
+h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.15;
+}
+
+h1 {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    overflow-wrap: anywhere;
+}
+
+h2 {
+    font-size: clamp(1.4rem, 3vw, 1.85rem);
+}
+
+a {
+    color: var(--terracotta);
+    text-underline-offset: 0.2em;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #176b69;
+    outline-offset: 3px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* The gallery and detail pages both use a link to go back. */
+.back-link {
+    display: inline-block;
+    margin-bottom: 24px;
+    padding: 8px 15px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background-color: var(--paper);
+    color: var(--green);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    border-color: var(--green);
+}
+
+
+/* Home page introduction */
+/* Made by Mohammed Nasr */
+
+.home-page main {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.home-intro {
+    padding: clamp(28px, 6vw, 60px);
+    border-radius: 20px 20px 0 0;
+    background-color: var(--green);
+    color: var(--paper);
+}
+
+.kicker {
+    margin: 0 0 14px;
+    color: var(--gold);
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.home-intro h1 {
+    margin: 0;
+    font-size: clamp(3rem, 8vw, 5rem);
+}
+
+.home-intro p:last-child {
+    max-width: 48ch;
+    margin: 16px 0 0;
+}
+
+
+/* Original search form by Ethan Huang */
+/* Shared form styling and search selector updates by Mohammed Nasr */
+
+.home-page form {
+    margin: 0;
+    padding: clamp(24px, 5vw, 44px);
+    border: 1px solid var(--line);
+    border-radius: 0 0 20px 20px;
+    background-color: var(--paper);
+    box-shadow: var(--shadow);
+}
+
+.home-page label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.home-page input[type="text"],
+.home-page select {
+    display: block;
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 12px 14px;
+    border: 1px solid #a6ad9f;
+    border-radius: 7px;
+    background-color: white;
+    color: var(--green);
+    font: inherit;
+}
+
+.home-page button {
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 7px;
+    background-color: var(--terracotta);
+    color: white;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.home-page button:hover {
+    background-color: var(--dark-terracotta);
+}
+
+
+/* Category navigation and search feedback */
+/* Made by Mohammed Nasr */
+
+.category-nav {
+    margin-top: 32px;
+}
+
+.category-nav h2 {
+    margin: 0 0 14px;
+}
+
+.category-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.category-links a {
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background-color: var(--paper);
+    color: var(--green);
+    text-decoration: none;
+}
+
+.category-links a:hover {
+    border-color: var(--green);
+    background-color: var(--green);
+    color: white;
+}
+
+.notice {
+    margin: 0;
+    padding: 12px 20px;
+    border-left: 4px solid var(--terracotta);
+    background-color: #fff0e4;
+    color: #733820;
+}
+
+
+/* Original gallery and recipe card layout by Von Andre Llacuna */
+/* Shared colors and result-count styling by Mohammed Nasr */
+
+.gallery-page h1 {
+    margin: 0 0 6px;
+}
+
+.result-count {
+    margin: 0 0 24px;
+    color: var(--muted-green);
+}
+
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.recipe-grid > a {
+    display: block;
+    border-radius: 14px;
+    color: var(--green);
+    text-decoration: none;
+}
+
+.recipe-card {
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background-color: var(--paper);
+    box-shadow: var(--shadow);
+}
+
+.recipe-card .card-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.recipe-card h2 {
+    margin: 0;
+    padding: 18px 20px 22px;
+    font-size: 1.35rem;
+}
+
+.recipe-grid > a:hover h2,
+.recipe-grid > a:focus-visible h2 {
+    color: var(--terracotta);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.message {
+    margin: 36px auto;
+    padding: clamp(24px, 5vw, 48px);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background-color: var(--paper);
+    text-align: center;
+}
+
+.message h1,
+.message h2 {
+    margin-top: 0;
+}
+
+.message p {
+    color: var(--muted-green);
+}
+
+
+/* Original recipe detail layout by Ivan Martinez */
+/* Includes the recipe photo, cuisine, category, tags, and ingredients. */
+
+.recipe-panel {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background-color: var(--paper);
+    box-shadow: var(--shadow);
+}
+
+.detail-page .hero {
+    display: grid;
+    grid-template-columns: minmax(260px, 45%) minmax(0, 1fr);
+}
+
+.hero-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 480px;
+    object-fit: cover;
+}
+
+.hero-content {
+    align-self: center;
+    min-width: 0;
+    padding: clamp(24px, 5vw, 48px);
+}
+
+.hero-content h1 {
+    margin: 0 0 20px;
+}
+
+.metadata,
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tags {
+    margin-top: 14px;
+}
+
+.metadata span,
+.tag {
+    padding: 6px 12px;
+    border-radius: 20px;
+    background-color: #f0eadf;
+    color: var(--green);
+    font-size: 0.875rem;
+}
+
+.recipe-content {
+    display: grid;
+    grid-template-columns: minmax(200px, 0.8fr) minmax(0, 1.6fr);
+    gap: clamp(24px, 4vw, 48px);
+    padding: clamp(24px, 5vw, 48px);
+}
+
+.recipe-content h2 {
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--line);
+}
+
+.ingredients {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ingredients li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted-green);
+}
+
+.ingredients strong {
+    color: var(--green);
+}
+
+.instructions {
+    margin: 0;
+    color: var(--muted-green);
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+
+/* Photo fallback used by _meal_photo.html */
+/* Made by Mohammed Nasr */
+
+.photo-unavailable {
+    display: grid;
+    place-items: center;
+    min-height: 110px;
+    margin: 0;
+    padding: 20px;
+    background-color: #eee8da;
+    color: var(--muted-green);
+    text-align: center;
+}
+
+/* Keep the fallback hidden while a working photo is displayed.
+   If both attempts fail, the template hides the image instead. */
+img[hidden],
+.photo-unavailable[hidden] {
+    display: none !important;
+}
+
+
+/* Responsive layouts for tablets and phones */
+
+@media (max-width: 850px) {
+    .recipe-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .detail-page .hero,
+    .recipe-content {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-image {
+        height: auto;
+        max-height: 340px;
+    }
+}
+
+@media (max-width: 520px) {
+    .recipe-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-page button {
+        width: 100%;
+    }
+}
