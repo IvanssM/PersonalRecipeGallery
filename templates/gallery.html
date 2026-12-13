@@ -1,134 +1,74 @@
 <!-- Made by Von Andre Llacuna-->
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Ingredient Gallery</title>
+    <title>{{ title or "Recipe Gallery" }} | Personal Recipe Gallery</title>
 
-    <style>
-        body {
-            background-color: #f4f1ea;
-            color: #26382f;
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 40px;
-        }
-
-        .container {
-            margin: auto;
-            max-width: 1100px;
-        }
-
-        h1 {
-            text-align: center;
-        }
-
-        .back-link {
-            color: #e66f43;
-            display: block;
-            margin-bottom: 30px;
-            text-decoration: none;
-        }
-
-        .recipe-grid {
-            display: grid;
-            gap: 25px;
-            grid-template-columns: repeat(3, 1fr);
-        }
-
-        .recipe-card {
-            background-color: white;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            padding-bottom: 20px;
-        }
-
-        .recipe-card img {
-            height: 220px;
-            object-fit: cover;
-            width: 100%;
-        }
-
-        .recipe-card h2,
-        .recipe-card p {
-            padding: 0 18px;
-        }
-
-        .recipe-card h2 {
-            font-size: 21px;
-        }
-
-        .recipe-card p {
-            color: #68756d;
-        }
-
-        .message {
-            margin-top: 80px;
-            text-align: center;
-        }
-
-        @media (max-width: 750px) {
-            .recipe-grid {
-                grid-template-columns: 1fr;
-            }
-
-            body {
-                padding: 20px;
-            }
-        }
-    </style>
+    <!-- Use the same stylesheet as the home and recipe pages. -->
+    <!-- Made by Mohammed Nasr -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/styles.css') }}"
+    >
 </head>
-<body>
-    <div class="container">
 
-        <a class="back-link" href="/">
-            <button class="back-button">Back to Home</button>
-        </a>
+<body class="gallery-page">
+    <main class="container">
+        <a class="back-link" href="{{ url_for('home') }}">← Back to Home</a>
 
-        {% if ingredient is none %}
+        <!-- Show the message from Flask when a search request fails. -->
+        <!-- Made by Mohammed Nasr -->
+        {% if error %}
+            <div class="message" role="alert">
+                <h1>Search unavailable</h1>
+                <p>{{ error }}</p>
+            </div>
 
+        {% elif ingredient is defined and ingredient is none %}
             <div class="message">
-                <h2>Error: No ingredient provided.</h2>
+                <h1>Error: No ingredient provided.</h1>
                 <p>Please go back and choose an ingredient to search for recipes.</p>
-            <div>
-            
+            </div>
+
         {% elif recipes %}
+            <!-- The heading and count work for ingredient, name, and category searches. -->
+            <!-- Made by Mohammed Nasr -->
+            <h1>{{ title or ("Recipes with " ~ ingredient) }}</h1>
+            <p class="result-count">
+                {{ recipes|length }} recipe{{ '' if recipes|length == 1 else 's' }} found
+            </p>
 
-            <h1>Recipes with {{ ingredient }}</h1>
-
+            <!-- Original recipe grid and clickable recipe cards. -->
+            <!-- Made by Von Andre Llacuna -->
             <div class="recipe-grid">
                 {% for recipe in recipes %}
-
-                    <a href="/recipe/{{ recipe.idMeal }}">
+                    <a href="{{ url_for('recipe_details', recipe_id=recipe.idMeal) }}">
                         <div class="recipe-card">
-                            <img
-                                src="{{ recipe.strMealThumb }}"
-                                alt="{{ recipe.strMeal }}"
-                            >
+                            <!-- Load the photo and retry through Flask if needed. -->
+                            <!-- Made by Mohammed Nasr -->
+                            {% set photo_class = "card-photo" %}
+                            {% include "_meal_photo.html" %}
 
                             <h2>{{ recipe.strMeal }}</h2>
                         </div>
                     </a>
-
                 {% endfor %}
-            <div>
-        
-        {% else %}
+            </div>
 
+        {% else %}
             <div class="message">
                 <h1>No recipes found</h1>
-                <p>
-                    We could not find any recipes containing
-                    "{{ ingredient }}".
-                </p>
-            </div>
-        
-        {% endif %}
 
-    </div>
+                {% if ingredient %}
+                    <p>We could not find any recipes containing “{{ ingredient }}”.</p>
+                {% else %}
+                    <p>Try another recipe name or category.</p>
+                {% endif %}
+            </div>
+        {% endif %}
+    </main>
 </body>
 </html>
