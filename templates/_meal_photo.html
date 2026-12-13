@@ -1,0 +1,30 @@
+<!-- Shared recipe photo for the gallery and recipe detail pages. -->
+<!-- Made by Mohammed Nasr -->
+
+{% set photo_url = (recipe.get('strMealThumb') or '') | trim %}
+
+{% if photo_url %}
+    {# Use the same hostname that works for our recipe searches. #}
+    {% set direct_url = photo_url.replace('://www.themealdb.com/', '://themealdb.com/') %}
+    {% set filename = photo_url.split('?')[0].split('/')[-1] %}
+
+    <img
+        class="{{ photo_class }}"
+        src="{{ direct_url }}"
+        alt="Finished dish: {{ recipe.strMeal }}"
+        data-retry-url="{{ url_for('meal_photo', filename=filename) if filename else '' }}"
+        onerror="
+            if (this.dataset.retryUrl) {
+                const retryUrl = this.dataset.retryUrl;
+                this.dataset.retryUrl = '';
+                this.src = retryUrl;
+            } else {
+                this.hidden = true;
+                this.nextElementSibling.hidden = false;
+            }
+        "
+    >
+    <p class="photo-unavailable" hidden>Photo unavailable for this recipe.</p>
+{% else %}
+    <p class="photo-unavailable">Photo unavailable for this recipe.</p>
+{% endif %}
