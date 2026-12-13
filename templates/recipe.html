@@ -5,193 +5,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>{% if recipe %}{{ recipe.strMeal }}{% else %}Recipe Not Found{% endif %} | Personal Recipe Gallery</title>
+    <title>{% if recipe %}{{ recipe.strMeal }}{% else %}Recipe Unavailable{% endif %} | Personal Recipe Gallery</title>
 
-    <style>
-        :root {
-            --cream: #f4f1ea;
-            --green: #26382f;
-            --muted-green: #68756d;
-            --orange: #e66f43;
-            --white: #ffffff;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            background-color: var(--cream);
-            color: var(--green);
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 40px;
-        }
-
-        .container {
-            margin: auto;
-            max-width: 1100px;
-        }
-
-        .back-link {
-            color: var(--orange);
-            display: inline-block;
-            margin-bottom: 30px;
-            text-decoration: none;
-        }
-
-        .back-button {
-            background: var(--orange);
-            border: 0;
-            border-radius: 6px;
-            color: var(--white);
-            cursor: pointer;
-            font-size: 15px;
-            padding: 10px 16px;
-        }
-
-        .recipe-panel {
-            background: var(--white);
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-        }
-
-        .hero {
-            display: grid;
-            grid-template-columns: minmax(280px, 45%) 1fr;
-        }
-
-        .hero-image {
-            height: 100%;
-            min-height: 360px;
-            object-fit: cover;
-            width: 100%;
-        }
-
-        .hero-content {
-            padding: 42px;
-        }
-
-        h1 {
-            font-size: clamp(30px, 4vw, 48px);
-            line-height: 1.1;
-            margin: 0 0 18px;
-        }
-
-        .description {
-            color: var(--muted-green);
-            font-size: 17px;
-            line-height: 1.6;
-        }
-
-        .metadata {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 25px;
-        }
-
-        .metadata span,
-        .tag {
-            background: var(--cream);
-            border-radius: 20px;
-            color: var(--green);
-            font-size: 14px;
-            padding: 8px 13px;
-        }
-
-        .recipe-content {
-            display: grid;
-            gap: 42px;
-            grid-template-columns: minmax(220px, 0.8fr) 1.6fr;
-            padding: 42px;
-        }
-
-        h2 {
-            border-bottom: 2px solid var(--cream);
-            font-size: 25px;
-            margin-top: 0;
-            padding-bottom: 12px;
-        }
-
-        .ingredients {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-
-        .ingredients li {
-            border-bottom: 1px solid #ebe7df;
-            color: var(--muted-green);
-            padding: 12px 0;
-        }
-
-        .instructions {
-            color: var(--muted-green);
-            line-height: 1.8;
-            white-space: pre-line;
-        }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 25px;
-        }
-
-        .message {
-            margin-top: 80px;
-            text-align: center;
-        }
-
-        .message p {
-            color: var(--muted-green);
-        }
-
-        @media (max-width: 750px) {
-            body {
-                padding: 20px;
-            }
-
-            .hero,
-            .recipe-content {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-content,
-            .recipe-content {
-                padding: 25px;
-            }
-
-            .hero-image {
-                height: 280px;
-                min-height: 0;
-            }
-        }
-    </style>
+    <!-- Use the same stylesheet as the home and gallery pages. -->
+    <!-- Made by Mohammed Nasr -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/styles.css') }}"
+    >
 </head>
-<body>
-    <div class="container">
-        <a class="back-link" href="javascript:history.back()">
-            <button class="back-button" type="button">Back to Gallery</button>
-        </a>
+
+<body class="detail-page">
+    <main class="container">
+        <a class="back-link" href="javascript:history.back()">← Back to Gallery</a>
 
         {% if recipe %}
             <article class="recipe-panel">
                 <section class="hero">
-                    <img
-                        class="hero-image"
-                        src="{{ recipe.strMealThumb }}"
-                        alt="{{ recipe.strMeal }}"
-                    >
+                    <!-- Use the shared photo template and keep Ivan's hero-image class. -->
+                    <!-- Made by Mohammed Nasr -->
+                    {% set photo_class = "hero-image" %}
+                    {% include "_meal_photo.html" %}
 
                     <div class="hero-content">
                         <h1>{{ recipe.strMeal }}</h1>
 
                         <div class="metadata">
-                            {% if recipe.strCategory %}<span>{{ recipe.strCategory }}</span>{% endif %}
-                            {% if recipe.strArea %}<span>{{ recipe.strArea }} cuisine</span>{% endif %}
+                            {% if recipe.strCategory %}
+                                <span>{{ recipe.strCategory }}</span>
+                            {% endif %}
+
+                            {% if recipe.strArea %}
+                                <span>{{ recipe.strArea }} cuisine</span>
+                            {% endif %}
                         </div>
 
                         {% if recipe.strTags %}
@@ -207,10 +53,12 @@
                 <section class="recipe-content">
                     <div>
                         <h2>Ingredients</h2>
+
                         <ul class="ingredients">
                             {% for number in range(1, 21) %}
                                 {% set ingredient = recipe['strIngredient' ~ number] %}
                                 {% set measure = recipe['strMeasure' ~ number] %}
+
                                 {% if ingredient and ingredient.strip() %}
                                     <li>
                                         <strong>{{ measure.strip() if measure else '' }}</strong>
@@ -231,8 +79,12 @@
             <div class="message">
                 <h1>Recipe unavailable</h1>
                 <p>{{ error }}</p>
+
+                <!-- Give visitors a way to start a new search from an invalid recipe URL. -->
+                <!-- Made by Mohammed Nasr -->
+                <a href="{{ url_for('home') }}">Return to recipe search</a>
             </div>
         {% endif %}
-    </div>
+    </main>
 </body>
 </html>
