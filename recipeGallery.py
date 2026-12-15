@@ -2,7 +2,7 @@
 Personal Recipe Gallery
 
 Course: CST 205-01_2264
-Authors: Erin Peca, Ethan Huang, Ivan Martinez,
+Authors: Ethan Huang, Ivan Martinez,
 Mohammed Nasr, and Von Llacuna
 Date: December 11 2026
 
