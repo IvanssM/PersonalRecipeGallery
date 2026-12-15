@@ -1,6 +1,6 @@
 # Personal Recipe Gallery
 Course: CST 205-01 — Multimedia Programming  
-Team members: Erin Peca, Ethan Huang, Ivan Martinez, Mohammed Nasr, and Von Llacuna  
+Team members: Ethan Huang, Ivan Martinez, Mohammed Nasr, and Von Llacuna  
 Project date: December 11, 2026  
 Submission due: December 16, 2026  
 GitHub repository: https://github.com/IvanssM/PersonalRecipeGallery
